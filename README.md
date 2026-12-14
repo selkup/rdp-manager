@@ -60,9 +60,6 @@ env -u PYTHONHOME -u PYTHONPATH PYTHONPATH=src python3 -m unittest discover -s t
 ```
 
 Тесты не создают реальных RDP-соединений и не обращаются к пользовательской конфигурации.
-=======
-# rdp-manager
-
 
 
 ## Getting started
