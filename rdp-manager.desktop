@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Менеджер RDP
+GenericName=RDP Connection Manager
+Comment=Локальные RDP-подключения через FreeRDP
+Exec=rdp-manager
+Icon=rdp-manager
+Terminal=false
+Categories=Network;RemoteAccess;Qt;
+Keywords=RDP;Remote Desktop;FreeRDP;
