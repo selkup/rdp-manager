@@ -1,4 +1,4 @@
-# Менеджер RDP
+# RDP Shelf
 
 Локальное приложение для хранения RDP-подключений и запуска FreeRDP. Рассчитано на личное использование в CachyOS / KDE Plasma. Светлый интерфейс со встроенными RDP-вкладками; через XWayland подключается `xfreerdp3`.
 
@@ -31,14 +31,14 @@ sudo pacman -S freerdp python-cryptography
 В каталоге проекта:
 
 ```bash
-env -u PYTHONHOME -u PYTHONPATH PYTHONPATH=src python3 -m rdp_manager
+env -u PYTHONHOME -u PYTHONPATH PYTHONPATH=src python3 -m rdp_shelf
 ```
 
-После установки проекта в виртуальное окружение (`python -m pip install .`) доступна команда `rdp-manager`.
+После установки проекта в виртуальное окружение (`python -m pip install .`) доступна команда `rdp-shelf`.
 
 ## Готовый AppImage
 
-Собранный файл находится в `releases/RDP-Manager-x86_64.AppImage` и хранится через Git LFS. После клонирования выполните `git lfs pull`, чтобы получить сам файл. Скрипт повторной сборки и требования описаны в `packaging/README.md`.
+Собранный файл находится в `releases/RDP-Shelf-x86_64.AppImage` и хранится через Git LFS. После клонирования выполните `git lfs pull`, чтобы получить сам файл. Скрипт повторной сборки и требования описаны в `packaging/README.md`.
 
 ## Использование
 
@@ -66,4 +66,4 @@ env -u PYTHONHOME -u PYTHONPATH PYTHONPATH=src python3 -m unittest discover -s t
 Тесты не создают реальных RDP-соединений и не обращаются к пользовательской конфигурации.
 
 ## License
-GPL-3.0
+Distributed under the GNU GPL v3 or later (GPL-3.0-or-later). See the `LICENSE` file.
