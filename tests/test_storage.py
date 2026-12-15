@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from rdp_manager.models import Profile
-from rdp_manager.storage import Database, Vault
+from rdp_shelf.models import Profile
+from rdp_shelf.storage import Database, Vault
 
 
 try:

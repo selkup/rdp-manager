@@ -1,12 +1,14 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "rdp-manager"
+name = "rdp-shelf"
 version = "1.0.0"
 description = "Локальный менеджер RDP-подключений для Linux"
 readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "PySide6>=6.6",
@@ -14,7 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
-rdp-manager = "rdp_manager.app:main"
+rdp-shelf = "rdp_shelf.app:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
