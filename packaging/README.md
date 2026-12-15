@@ -13,11 +13,11 @@ chmod +x /tmp/appimagetool-x86_64.AppImage
 bash packaging/build-appimage.sh
 ```
 
-Итоговый файл: `dist/RDP-Manager-x86_64.AppImage`. Скопируйте его на ноутбук, сделайте исполняемым и запустите:
+Итоговый файл: `dist/RDP-Shelf-x86_64.AppImage`. Скопируйте его на ноутбук, сделайте исполняемым и запустите:
 
 ```bash
-chmod +x RDP-Manager-x86_64.AppImage
-./RDP-Manager-x86_64.AppImage
+chmod +x RDP-Shelf-x86_64.AppImage
+./RDP-Shelf-x86_64.AppImage
 ```
 
 Профили и мастер-пароль в образ не включаются. На другом компьютере создаётся отдельное хранилище в `~/.config/rdp-manager/`. Перенос базы возможен только вместе с исходным мастер-паролем.
