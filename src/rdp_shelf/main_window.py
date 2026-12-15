@@ -64,7 +64,7 @@ class MainWindow(QMainWindow):
         self.profiles: list[Profile] = []
         self.sessions: dict[int, QProcess] = {}
         self.session_tabs: dict[int, SessionTab] = {}
-        self.setWindowTitle("Менеджер RDP")
+        self.setWindowTitle("RDP Shelf")
         self.setWindowIcon(server_icon())
         self.resize(1100, 700)
         self.setMinimumSize(900, 570)

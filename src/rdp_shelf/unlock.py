@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QDialog, QDialogButtonBox, QLabel, QLineEdit, QVBo
 class UnlockDialog(QDialog):
     def __init__(self, initialized: bool):
         super().__init__()
-        self.setWindowTitle("Менеджер RDP — мастер-пароль")
+        self.setWindowTitle("RDP Shelf — мастер-пароль")
         self.setFixedWidth(430)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(30, 30, 30, 26)

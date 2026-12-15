@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Менеджер RDP
+Name=RDP Shelf
 GenericName=RDP Connection Manager
 Comment=Локальные RDP-подключения через FreeRDP
-Exec=rdp-manager
-Icon=rdp-manager
+Exec=rdp-shelf
+Icon=rdp-shelf
 Terminal=false
 Categories=Network;RemoteAccess;Qt;
 Keywords=RDP;Remote Desktop;FreeRDP;

@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from rdp_manager.freerdp import build_command
-from rdp_manager.models import Profile, ValidationError
+from rdp_shelf.freerdp import build_command
+from rdp_shelf.models import Profile, ValidationError
 
 
 class ProfileTests(unittest.TestCase):
@@ -28,7 +28,7 @@ class ProfileTests(unittest.TestCase):
 
 
 class CommandTests(unittest.TestCase):
-    @patch("rdp_manager.freerdp.find_freerdp", return_value="/usr/bin/xfreerdp3")
+    @patch("rdp_shelf.freerdp.find_freerdp", return_value="/usr/bin/xfreerdp3")
     def test_window_command(self, _):
         command = build_command(Profile(name="Work", host="server", username="user", password="secret"), "secret")
         self.assertIn("/clipboard:direction-to:all,files-to:all", command)
@@ -40,14 +40,14 @@ class CommandTests(unittest.TestCase):
         self.assertNotIn("secret", command)
         self.assertFalse(any(arg.startswith("/p:") for arg in command))
 
-    @patch("rdp_manager.freerdp.find_freerdp", return_value="/usr/bin/xfreerdp3")
+    @patch("rdp_shelf.freerdp.find_freerdp", return_value="/usr/bin/xfreerdp3")
     def test_fullscreen_and_disabled_clipboard(self, _):
         command = build_command(Profile(name="Server", host="server", fullscreen=True, clipboard=False, auto_reconnect=False))
         self.assertIn("/f", command)
         self.assertIn("-clipboard", command)
         self.assertNotIn("+auto-reconnect", command)
         self.assertNotIn("/from-stdin:force", command)
-    @patch("rdp_manager.freerdp.find_freerdp", return_value="/usr/bin/xfreerdp3")
+    @patch("rdp_shelf.freerdp.find_freerdp", return_value="/usr/bin/xfreerdp3")
     def test_embedded_command(self, _):
         command = build_command(Profile(name="Work", host="server", fullscreen=True), parent_window=12345)
         self.assertIn("/parent-window:12345", command)
@@ -55,7 +55,7 @@ class CommandTests(unittest.TestCase):
         self.assertNotIn("+dynamic-resolution", command)
         sized = build_command(Profile(name="Work", host="server"), parent_window=12345, embedded_size=(1440, 900))
         self.assertIn("/size:1440x900", sized)
-    @patch("rdp_manager.freerdp.find_freerdp", return_value="/usr/bin/xfreerdp3")
+    @patch("rdp_shelf.freerdp.find_freerdp", return_value="/usr/bin/xfreerdp3")
     def test_shared_folder(self, _):
         with tempfile.TemporaryDirectory() as directory:
             command = build_command(Profile(name="Work", host="server", shared_folder=directory, share_name="Exchange"))

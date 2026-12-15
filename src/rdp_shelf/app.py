@@ -90,8 +90,8 @@ def main() -> int:
         os.environ["QT_SCALE_FACTOR"] = "1"
         os.environ.pop("QT_SCREEN_SCALE_FACTORS", None)
     app = QApplication(sys.argv)
-    app.setApplicationName("Менеджер RDP")
-    app.setOrganizationName("RDP Manager")
+    app.setApplicationName("RDP Shelf")
+    app.setOrganizationName("RDP Shelf")
     app.setStyle("Fusion")
     palette = QPalette()
     palette.setColor(QPalette.Window, QColor("#f5f7fb"))
@@ -108,7 +108,7 @@ def main() -> int:
     lock = QLockFile(str(config_dir() / "app.lock"))
     lock.setStaleLockTime(0)
     if not lock.tryLock(100):
-        QMessageBox.information(None, "Менеджер RDP", "Приложение уже запущено.")
+        QMessageBox.information(None, "RDP Shelf", "Приложение уже запущено.")
         return 0
     from .unlock import UnlockDialog
 
