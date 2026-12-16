@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 )
 
 from .dialogs import ConnectDialog, ProfileDialog
+from .certificates import certificate_fingerprint, reset_certificate
 from .freerdp import build_command, find_freerdp
 from .models import Profile, ValidationError
 from .session_tab import SessionTab
@@ -198,6 +199,15 @@ class MainWindow(QMainWindow):
         self.detail_username = self._detail_field(details_layout, "УЧЁТНАЯ ЗАПИСЬ")
         self.detail_display = self._detail_field(details_layout, "РЕЖИМ ОТОБРАЖЕНИЯ")
         self.detail_password = self._detail_field(details_layout, "ПАРОЛЬ")
+        certificate_row = QHBoxLayout()
+        self.certificate_label = QLabel("Сертификат не сохранён")
+        self.certificate_label.setObjectName("muted")
+        self.certificate_label.setWordWrap(True)
+        certificate_row.addWidget(self.certificate_label, 1)
+        self.reset_certificate_button = QPushButton("Сбросить сертификат")
+        self.reset_certificate_button.clicked.connect(self.reset_server_certificate)
+        certificate_row.addWidget(self.reset_certificate_button)
+        details_layout.addLayout(certificate_row)
         self.open_folder_button = QPushButton("Открыть общую папку")
         self.open_folder_button.setIcon(QIcon.fromTheme("folder-open"))
         self.open_folder_button.clicked.connect(self.open_shared_folder)
@@ -320,6 +330,9 @@ class MainWindow(QMainWindow):
         self.detail_username.setText(account)
         self.detail_display.setText("Полный экран" if profile.fullscreen else f"Окно · {profile.width} × {profile.height}")
         self.detail_password.setText("Сохранён в зашифрованном виде" if profile.password else "Вводится при подключении")
+        fingerprint = certificate_fingerprint(profile)
+        self.certificate_label.setText(f"SHA-256: {fingerprint}" if fingerprint else "Сертификат не сохранён")
+        self.reset_certificate_button.setEnabled(bool(fingerprint))
         self.open_folder_button.setVisible(bool(profile.shared_folder))
         self.open_folder_button.setToolTip(f"В Windows: \\\\tsclient\\{profile.share_name}")
         self.detail_notes.setText(profile.notes)
@@ -328,6 +341,32 @@ class MainWindow(QMainWindow):
             self.connect_button.setText("Показать активный сеанс")
         else:
             self.connect_button.setText("Подключиться")
+
+    def reset_server_certificate(self) -> None:
+        profile = self.selected_profile()
+        if not profile:
+            return
+        if profile.id in self.sessions:
+            QMessageBox.information(self, "Активный сеанс", "Сначала отключитесь от сервера, затем сбросьте сертификат.")
+            return
+        fingerprint = certificate_fingerprint(profile) or "неизвестен"
+        answer = QMessageBox.warning(
+            self, "Сбросить сертификат",
+            f"Сбросить доверенный сертификат для {profile.address}?\n\n"
+            f"SHA-256: {fingerprint}\n\n"
+            "Выполняйте это только при подтверждённой смене сертификата сервером. "
+            "Старый файл будет сохранён как резервная копия. При следующем подключении "
+            "будет сохранён новый сертификат.",
+            QMessageBox.Yes | QMessageBox.No, QMessageBox.No,
+        )
+        if answer != QMessageBox.Yes:
+            return
+        try:
+            backup = reset_certificate(profile)
+            self.selection_changed(self.tree.currentItem(), None)
+            self.statusBar().showMessage(f"Сертификат сброшен. Резервная копия: {backup.name}", 10000)
+        except OSError as error:
+            QMessageBox.critical(self, "Не удалось сбросить сертификат", str(error))
 
     def open_shared_folder(self) -> None:
         profile = self.selected_profile()
