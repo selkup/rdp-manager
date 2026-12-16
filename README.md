@@ -39,7 +39,7 @@ env -u PYTHONHOME -u PYTHONPATH PYTHONPATH=src python3 -m rdp_shelf
 
 ## Готовый AppImage
 
-Собранный файл находится в `releases/RDP-Manager-x86_64.AppImage` и хранится через Git LFS. После клонирования выполните `git lfs pull`, чтобы получить сам файл. Скрипт повторной сборки и требования описаны в `packaging/README.md`.
+Собранный файл находится в `releases/RDP-Shelf-x86_64.AppImage` и хранится через Git LFS. После клонирования выполните `git lfs pull`, чтобы получить сам файл. Скрипт повторной сборки и требования описаны в `packaging/README.md`.
 
 ## Использование
 
@@ -69,4 +69,3 @@ env -u PYTHONHOME -u PYTHONPATH PYTHONPATH=src python3 -m unittest discover -s t
 ## Лицензия
 
 Распространяется под GNU GPL v3 или новее (GPL-3.0-or-later). Полный текст лицензии — в файле `LICENSE`.
-
